@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Déli gyümölcsök</title>
+
+    <script>
+
+        const fruits = [
+            {
+                id: 1,
+                name: "Narancs",
+                image: "narancs.jpg",
+                descr: `A narancs vagy édes narancs (Citrus sinensis), népies neve auranci, oránzs déligyümölcs a
+                    citrusformák alcsaládjából. Nem azonos a keserű naranccsal (Citrus × aurantium), ami a pomelo
+                    (Citrus maxima) és a mandarin (Citrus reticulata) hibridje.`,
+            },
+            {
+                id: 2,
+                name: "Lime",
+                image: "lime2.jpg",
+                descr: `A lime (ejtsd: lájm), savanyú citrom vagy zöldcitrom (Citrus aurantiifolia) ázsiai eredetű, a
+                    rutafélék (Rutaceae) családjába tartozó citrusféle. A növényfajt és termését egyaránt így nevezik. A
+                    lime gyümölcsöt íze miatt gyakran a citromhoz hasonlítják, de annál savanyúbb, jellegzetesebb,
+                    mérete kisebb és színe jellemzően zöld.`,
+            },
+            {
+                id: 3,
+                name: "Grépfrút",
+                image: "grapefruit.jpg",
+                descr: `A grépfrút (Citrus x paradisi), angolos írásmód szerint grapefruit, más néven citrancs a citrusformák
+                    legfiatalabb tagja. Az 1750-es években fedezték fel, valószínűleg Barbadoson. A pomelo (Citrus
+                    grandis) és a narancs (Citrus sinensis) hibridjeként alakult ki, bár az elsőhöz közelebb áll.`,
+            },
+            {
+                id: 4,
+                name: "Citrom",
+                image: "citrom.jpg",
+                descr: `A citrom, más néven közönséges citrom, valódi citrom vagy európai citrom[1] (Citrus × limon) a
+                    citrusformák (Citroideae) alcsaládjába tartozó Citrus nemzetség egyik növényfaja. Termése, melyet
+                    szintén citromnak hívnak, déligyümölcs és egyben fűszer is.`,
+            },
+            {
+                id: 5,
+                name: "Pomelo",
+                image: "pomelo.jpg",
+                descr: `A pomelo vagy pummelo (avagy középső gyümölcs) (latin: Citrus grandis, binomiális név: Citrus maxima)
+                    a rutafélék családjába tartozó, valószínűleg Malajziában és Polinéziában őshonos déligyümölcs.`,
+            },
+            {
+                id: 6,
+                name: "Mandarin",
+                image: "mandarin.jpg",
+                descr: `A mandarin (Citrus reticulata) a citrusformák közé tartozó déligyümölcs. Dél-Kínából származik,
+                    Európába csak a 19. században kezdték beszállítani.`,
+            },
+            ];
+
+    </script>
+
+    <style>
+
+        body {
+            background: #c7e600;
+            background: linear-gradient(90deg, rgba(199, 230, 0, 1) 0%, rgba(166, 255, 77, 1) 50%, rgba(58, 145, 0, 1) 100%);
+        }
+
+        #box {
+            color: darkgreen;
+            display: flex;
+            width: 100%;
+            margin: 0px;
+            padding: 0px;
+            flex-direction: column;
+        }
+
+        h1 {
+            font-size: 40px;
+            margin: 0px auto;
+            align-items: center;
+        }
+
+        #k {
+            font-size: 15px;
+            margin: 0px auto;
+        }
+
+        #valasztas {
+            color: gray;
+            font-size: 10px;
+            width: 200px;
+            height: 30px;
+            margin: 0px auto;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            box-shadow: 1px 1px 3px;
+        }
+
+        #tartalom {
+            display: flex;
+            flex-direction: row;
+            margin: 0px auto;
+            border-radius: 10px;
+            background-color: white;
+            box-shadow: 3px 3px 5px black;
+            margin-top: 20px;
+        }
+
+        #tartalom img {
+            border-radius: 10px 0px 0px 10px;
+        }
+
+        img {
+            border-radius: 10px;
+        }
+
+        #tartalom2 {
+            padding: 10px;
+            width: 250px;
+            
+
+        }
+
+        h2 {
+            margin: 10px 0px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div id="box">
+        <h1>Déli gyümölcsök</h1>
+    </div>
+
+    <div id="box">
+
+       <p id="k">Neked melyik a kedvenced?</p>
+
+        <select id="valasztas" onchange="valaszt(this);">
+            <option value="0">Válassz...</option>
+        </select>
+
+    </div>
+
+    <div id="box">
+        <div id="tartalom">
+                <img src="img/fruits.webp">
+            </div>
+    </div>
+    
+
+    <script>
+
+        document.getElementById("valasztas").innerHTML+=fruits.map(obj=>`<option value="${obj.id}">${obj.name}</option>`).join("");
+
+        const valaszt=(domObj)=> {
+
+            const id= + domObj.value;
+
+            if (id==0) {
+                    document.getElementById("tartalom").innerHTML=`<img src="img//fruits.webp">`
+                    return
+            }
+            else {
+                    document.getElementById("tartalom").innerHTML=``;
+            }
+
+            const gyumolcs=fruits.find(obj=>obj.id==id)
+
+            document.getElementById("tartalom").innerHTML=`
+                    <img src="img//${gyumolcs.image}">
+                    <div id="tartalom2">
+                        <h2>${gyumolcs.name}</h2>
+                        <p>${gyumolcs.descr}</p>   
+                    </div>
+                `
+        }
+
+    </script>
+
+</body>
+
+</html>
